@@ -1,0 +1,1198 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>مملكة أميرتي المدلّلة 👑</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:ital,wght@0,400;0,700;1,400;1,700&family=Tajawal:wght@400;500;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --bg-obsidian: #080509;
+      --bg-burgundy: #490d1c;
+      --bg-crimson: #7a132c;
+      --gold-main: #d4af37;
+      --gold-bright: #fae5a4;
+      --gold-dark: #886312;
+      --rose-glow: #fb7185;
+      --blush: #ffe4ec;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100dvh;
+      width: 100%;
+      overflow-x: hidden;
+      background-color: var(--bg-obsidian);
+      color: #fff7fa;
+      font-family: 'Tajawal', sans-serif;
+      background-image:
+        radial-gradient(circle at 50% -10%, rgba(122, 19, 44, 0.55) 0%, transparent 58%),
+        radial-gradient(circle at 12% 88%, rgba(73, 13, 28, 0.65) 0%, transparent 55%),
+        radial-gradient(circle at 90% 45%, rgba(212, 175, 55, 0.11) 0%, transparent 45%),
+        linear-gradient(180deg, #080509 0%, #16050b 52%, #070408 100%);
+    }
+
+    .font-royal {
+      font-family: 'Amiri', serif;
+    }
+
+    #ambient-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .frame-hairline {
+      position: fixed;
+      inset: 8px;
+      border: 1px solid rgba(212, 175, 55, 0.28);
+      border-radius: 26px;
+      pointer-events: none;
+      z-index: 2;
+      box-shadow: inset 0 0 36px rgba(212, 175, 55, 0.08);
+    }
+
+    .gold-text {
+      background: linear-gradient(125deg, #b6871b 0%, #fae5a4 35%, #d4af37 65%, #fff9db 100%);
+      background-size: 220% auto;
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      animation: goldShift 4.2s linear infinite;
+    }
+
+    @keyframes goldShift {
+      to { background-position: 220% center; }
+    }
+
+    .royal-card {
+      background: linear-gradient(165deg, rgba(34, 7, 16, 0.9) 0%, rgba(12, 4, 9, 0.95) 100%);
+      border: 1.5px solid rgba(212, 175, 55, 0.52);
+      border-radius: 28px;
+      box-shadow:
+        0 24px 60px rgba(0, 0, 0, 0.85),
+        inset 0 0 34px rgba(212, 175, 55, 0.09);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .royal-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 12%;
+      right: 12%;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--gold-bright), transparent);
+    }
+
+    .btn-gold {
+      background: linear-gradient(135deg, #b8891c 0%, #fae5a4 48%, #d4af37 100%);
+      color: #1f050c;
+      border: 1.5px solid var(--gold-bright);
+      box-shadow: 0 10px 28px rgba(212, 175, 55, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.65);
+      transition: transform 0.18s ease, filter 0.2s ease, box-shadow 0.25s ease;
+    }
+
+    .btn-gold:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 12px 34px rgba(250, 229, 164, 0.5);
+    }
+
+    .btn-gold:active {
+      transform: scale(0.96);
+    }
+
+    .btn-burgundy {
+      background: linear-gradient(135deg, #6a1027 0%, #380814 100%);
+      color: var(--gold-bright);
+      border: 1.2px solid rgba(212, 175, 55, 0.65);
+      transition: transform 0.18s ease, background 0.2s ease;
+    }
+
+    .btn-burgundy:active {
+      transform: scale(0.96);
+    }
+
+    .scene {
+      display: none;
+      opacity: 0;
+      transform: translateY(18px) scale(0.985);
+      transition: opacity 0.45s ease, transform 0.45s ease;
+    }
+
+    .scene.active {
+      display: block;
+    }
+
+    .scene.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    .eq-bar {
+      width: 3px;
+      height: 4px;
+      border-radius: 2px;
+      background: var(--gold-bright);
+      transition: height 0.2s ease;
+    }
+
+    .eq-active .eq-bar:nth-child(1) { animation: eqAnim 0.55s infinite alternate; }
+    .eq-active .eq-bar:nth-child(2) { animation: eqAnim 0.38s infinite alternate 0.12s; }
+    .eq-active .eq-bar:nth-child(3) { animation: eqAnim 0.68s infinite alternate 0.22s; }
+
+    @keyframes eqAnim {
+      0% { height: 4px; }
+      100% { height: 14px; }
+    }
+
+    .key-pill {
+      transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    .key-pill.unlocked {
+      border-color: var(--gold-bright);
+      background: linear-gradient(160deg, rgba(122, 19, 44, 0.85), rgba(24, 5, 12, 0.96));
+      box-shadow: 0 0 22px rgba(212, 175, 55, 0.42);
+      transform: translateY(-3px);
+    }
+
+    .key-pill.unlocked .key-glyph {
+      filter: grayscale(0) drop-shadow(0 0 8px rgba(250, 229, 164, 0.9));
+      transform: scale(1.12);
+    }
+
+    .key-glyph {
+      filter: grayscale(1) opacity(0.55);
+      transition: all 0.4s ease;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-8px); }
+    }
+
+    .float-slow {
+      animation: floatSlow 3.6s ease-in-out infinite;
+    }
+
+    @keyframes chestPulse {
+      0%, 100% { transform: rotate(0deg) scale(1); }
+      20% { transform: rotate(-2deg) scale(1.02); }
+      40% { transform: rotate(2deg) scale(1.02); }
+      60% { transform: rotate(-1deg) scale(1.01); }
+    }
+
+    .chest-idle {
+      animation: chestPulse 2.8s ease-in-out infinite;
+    }
+
+    @keyframes crownDrop {
+      0% { opacity: 0; transform: translateY(-36px) scale(0.5); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+
+    .crown-drop {
+      animation: crownDrop 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+
+    @keyframes heartGlow {
+      0%, 100% { transform: scale(1); box-shadow: 0 0 36px rgba(251, 113, 133, 0.55), 0 0 24px rgba(212, 175, 55, 0.55); }
+      50% { transform: scale(1.05); box-shadow: 0 0 52px rgba(251, 113, 133, 0.82), 0 0 36px rgba(250, 229, 164, 0.8); }
+    }
+
+    .crystal-heart {
+      animation: heartGlow 2s ease-in-out infinite;
+    }
+
+    .fade-in-up {
+      animation: fadeInUp 0.42s ease forwards;
+    }
+
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="ambient-canvas"></canvas>
+  <div class="frame-hairline"></div>
+
+  <!-- Top Bar: Stage Indicator & Audio Controls -->
+  <header class="fixed top-3 left-3 right-3 z-50 flex items-center justify-between gap-2 max-w-xl mx-auto">
+    <div id="stage-indicator" class="px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-[#ffe4ec] bg-[#16050b]/90 border border-[#d4af37]/50 backdrop-blur-md shadow-lg">
+      👑 بوابة المملكة
+    </div>
+
+    <div class="flex items-center gap-1.5">
+      <button id="audio-toggle-btn" type="button" onclick="toggleRoyalAudio()" class="flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-bold text-[#fae5a4] bg-gradient-to-l from-[#490d1c] to-[#16050b] border border-[#d4af37] shadow-lg cursor-pointer">
+        <span id="eq-box" class="flex items-end gap-[2px] h-3.5">
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+          <span class="eq-bar"></span>
+        </span>
+        <span id="audio-status-text">تشغيل الموسيقى</span>
+      </button>
+
+      <button id="mute-btn" type="button" onclick="toggleMuteAudio()" aria-label="كتم أو إلغاء الكتم" class="w-9 h-9 rounded-full flex items-center justify-center text-sm bg-[#16050b]/95 border border-[#d4af37]/60 text-[#fae5a4] cursor-pointer">
+        🔊
+      </button>
+
+      <button type="button" onclick="toggleAudioDrawer()" aria-label="إعدادات الصوت" class="w-9 h-9 rounded-full flex items-center justify-center text-sm bg-[#16050b]/95 border border-[#d4af37]/60 text-[#fae5a4] cursor-pointer">
+        ⚙️
+      </button>
+    </div>
+  </header>
+
+  <!-- Optional Audio Drawer (MP3 URL + YouTube Fallback) -->
+  <div id="audio-drawer" class="hidden fixed top-16 left-3 right-3 z-50 max-w-md mx-auto royal-card p-4 text-right">
+    <div class="flex items-center justify-between mb-2">
+      <h3 class="text-sm font-extrabold text-[#fae5a4]">🎵 إعدادات الموسيقى الملكية</h3>
+      <button type="button" onclick="toggleAudioDrawer()" class="text-xs px-2.5 py-1 rounded-full btn-burgundy cursor-pointer">إغلاق</button>
+    </div>
+    <p class="text-xs text-[#ffe4ec]/85 mb-3 leading-relaxed">
+      المُركّب الصوتي الملكي يعمل تلقائياً بدون حظر. يمكنك أيضاً ضبط مستوى الصوت أو إضافة رابط MP3 مخصص أو فتح رابط يوتيوب الاحتياطي.
+    </p>
+
+    <label class="block text-xs font-bold text-[#fae5a4] mb-1">مستوى الصوت: <span id="vol-readout">70%</span></label>
+    <input id="volume-slider" type="range" min="0" max="100" value="70" oninput="updateVolumeFromSlider(this.value)" class="w-full accent-[#d4af37] mb-3 cursor-pointer" />
+
+    <label class="block text-xs font-bold text-[#fae5a4] mb-1">رابط MP3 اختياري (اختياري)</label>
+    <div class="flex gap-2 mb-3">
+      <input id="custom-mp3-input" type="url" dir="ltr" placeholder="https://example.com/song.mp3" class="flex-1 px-3 py-2 rounded-xl text-xs bg-[#090407] border border-[#d4af37]/45 text-white focus:outline-none focus:border-[#fae5a4]" />
+      <button type="button" onclick="applyCustomMp3()" class="px-3 py-2 rounded-xl text-xs font-bold btn-gold cursor-pointer">تشغيل</button>
+    </div>
+
+    <div class="flex items-center justify-between gap-2 pt-2 border-t border-[#d4af37]/20">
+      <button type="button" onclick="resetToSynthAudio()" class="text-xs px-3 py-1.5 rounded-xl btn-burgundy cursor-pointer">العودة للمُركّب الملكي</button>
+      <a href="https://youtu.be/6-WxgH-bsDE" target="_blank" rel="noopener noreferrer" class="text-xs px-3 py-1.5 rounded-xl border border-[#d4af37]/60 text-[#fae5a4] hover:bg-[#490d1c]/60">
+        فتح يوتيوب ↗
+      </a>
+    </div>
+    <p id="audio-feedback" class="text-[11px] text-[#fae5a4] mt-2 min-h-[16px]"></p>
+  </div>
+
+  <!-- Hidden/Managed HTML5 Audio Element for Custom MP3 -->
+  <audio id="custom-mp3-player" preload="none" loop crossorigin="anonymous"></audio>
+
+  <!-- Main Mobile Container -->
+  <main class="relative z-10 w-full max-w-lg mx-auto min-h-[100dvh] px-4 pt-20 pb-10 flex flex-col justify-center">
+
+    <!-- ==================== SCENE 1: GATE ==================== -->
+    <section id="scene-1" class="scene active visible">
+      <div class="royal-card p-6 sm:p-8 text-center">
+        <div class="float-slow mx-auto mb-4 w-36 h-36 rounded-full flex items-center justify-center bg-gradient-to-b from-[#7a132c]/55 to-[#17050c] border-2 border-[#d4af37]/80 shadow-[0_0_40px_rgba(212,175,55,0.28)]">
+          <svg width="94" height="94" viewBox="0 0 120 120" fill="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="gateGold" x1="15" y1="10" x2="105" y2="110" gradientUnits="userSpaceOnUse">
+                <stop offset="0%" stop-color="#FAE5A4" />
+                <stop offset="50%" stop-color="#D4AF37" />
+                <stop offset="100%" stop-color="#886312" />
+              </linearGradient>
+            </defs>
+            <path d="M32 36L43 17L60 30L77 17L88 36H32Z" fill="url(#gateGold)" stroke="#FFF9DB" stroke-width="1.5"/>
+            <circle cx="43" cy="14" r="3" fill="#FAE5A4"/>
+            <circle cx="60" cy="11" r="3.6" fill="#FAE5A4"/>
+            <circle cx="77" cy="14" r="3" fill="#FAE5A4"/>
+            <path d="M22 98V56L31 42L40 56V98H22Z" fill="url(#gateGold)"/>
+            <path d="M80 98V56L89 42L98 56V98H80Z" fill="url(#gateGold)"/>
+            <path d="M40 98V49L60 35L80 49V98H40Z" fill="url(#gateGold)"/>
+            <path d="M50 98V74C50 68.5 54.5 64 60 64C65.5 64 70 68.5 70 74V98H50Z" fill="#1e050d" stroke="#FAE5A4" stroke-width="1.6"/>
+            <path d="M60 56C60 56 54 51.5 54 48C54 46.1 55.5 44.8 57.2 44.8C58.4 44.8 59.4 45.5 60 46.5C60.6 45.5 61.6 44.8 62.8 44.8C64.5 44.8 66 46.1 66 48C66 51.5 60 56 60 56Z" fill="#FB7185"/>
+          </svg>
+        </div>
+
+        <p class="text-xs tracking-widest text-[#ffe4ec]/80 mb-1">✨ THE KINGDOM OF MY PRINCESS ✨</p>
+        <h1 class="font-royal gold-text text-4xl sm:text-5xl font-bold leading-tight mb-3">
+          مملكة أميرتي المدلّلة
+        </h1>
+        <p class="font-royal text-xl sm:text-2xl text-[#fff4f8] leading-relaxed mb-7">
+          «في ليلةٍ تشبه الحكايات، وُلدت أميرة تستحق أن يُبنى لها عالم كامل من الفخامة والحب... ✨🌹»
+        </p>
+
+        <button type="button" onclick="enterKingdom()" class="w-full py-4 px-6 rounded-full text-lg font-extrabold btn-gold cursor-pointer">
+          ادخلي مملكتك 👑
+        </button>
+
+        <p class="text-xs text-[#ffe4ec]/70 mt-4">
+          الضغط على البوابة يفعّل الموسيقى الملكية فوراً 🎶
+        </p>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 2: RIDDLES & 3 GOLDEN KEYS ==================== -->
+    <section id="scene-2" class="scene">
+      <div class="grid grid-cols-3 gap-2.5 mb-4">
+        <div id="key-card-1" class="key-pill rounded-2xl py-3 px-2 text-center bg-[#14040a]/90 border border-[#d4af37]/30">
+          <div class="key-glyph text-2xl mb-1">🗝️</div>
+          <div class="text-xs font-bold text-[#fae5a4]">المفتاح الأول</div>
+        </div>
+        <div id="key-card-2" class="key-pill rounded-2xl py-3 px-2 text-center bg-[#14040a]/90 border border-[#d4af37]/30">
+          <div class="key-glyph text-2xl mb-1">🗝️</div>
+          <div class="text-xs font-bold text-[#fae5a4]">المفتاح الثاني</div>
+        </div>
+        <div id="key-card-3" class="key-pill rounded-2xl py-3 px-2 text-center bg-[#14040a]/90 border border-[#d4af37]/30">
+          <div class="key-glyph text-2xl mb-1">🗝️</div>
+          <div class="text-xs font-bold text-[#fae5a4]">المفتاح الثالث</div>
+        </div>
+      </div>
+
+      <div class="royal-card p-6 text-center">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#d4af37]/15 text-[#fae5a4] border border-[#d4af37]/35 mb-3">
+          اختبار الأميرة • <span id="riddle-counter">1 / 3</span>
+        </span>
+        <h2 id="riddle-question" class="font-royal gold-text text-2xl sm:text-3xl font-bold leading-snug mb-5"></h2>
+
+        <div id="riddle-options" class="space-y-2.5"></div>
+
+        <div id="riddle-reveal" class="hidden mt-4 p-4 rounded-2xl bg-[#d4af37]/15 border border-dashed border-[#fae5a4] text-[#fae5a4] text-sm sm:text-base leading-relaxed fade-in-up"></div>
+
+        <button id="riddle-next-btn" type="button" onclick="advanceRiddle()" class="hidden w-full mt-4 py-3.5 px-5 rounded-full text-base font-extrabold btn-gold cursor-pointer">
+          السؤال التالي ✨
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 3: GALLERY (5 SLOTS + LOCAL PICKER) ==================== -->
+    <section id="scene-3" class="scene">
+      <div class="royal-card p-5 sm:p-6 text-center">
+        <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#d4af37]/15 text-[#fae5a4] border border-[#d4af37]/35 mb-2">
+          قاعة الذكريات الملكية 🌹
+        </span>
+        <h2 class="font-royal gold-text text-3xl font-bold mb-1">
+          صورنا ولحظاتنا الثمينة
+        </h2>
+        <p class="text-xs sm:text-sm text-[#ffe4ec]/85 mb-4">
+          تُحمّل تلقائياً <span dir="ltr">./photo1.jpg</span> – <span dir="ltr">./photo5.jpg</span>، ويمكنك اختيار صور من هاتفك فوراً.
+        </p>
+
+        <!-- Local Multi-Image Picker Controls -->
+        <div class="flex flex-wrap items-center justify-center gap-2 mb-4">
+          <label class="px-4 py-2.5 rounded-full text-xs sm:text-sm font-extrabold btn-gold cursor-pointer">
+            📸 اختيار صور من الجهاز
+            <input id="local-photos-input" type="file" accept="image/*" multiple class="hidden" onchange="handleLocalPhotosPicked(event)" />
+          </label>
+          <button type="button" onclick="clearSavedLocalPhotos()" class="px-3.5 py-2.5 rounded-full text-xs font-bold btn-burgundy cursor-pointer">
+            استعادة الافتراضي
+          </button>
+        </div>
+
+        <!-- 5-Slot Thumbnail Strip -->
+        <div id="photo-slots-strip" class="grid grid-cols-5 gap-2 mb-4"></div>
+
+        <!-- Active Framed Memory Showcase -->
+        <div class="rounded-3xl p-3 bg-gradient-to-b from-[#3b0918] to-[#120409] border-2 border-[#d4af37] shadow-2xl mb-3">
+          <div class="relative w-full aspect-[4/4.3] rounded-2xl overflow-hidden bg-[#19050c] border border-[#fae5a4]/40 flex items-center justify-center">
+            <img id="active-memory-img" alt="صورة من ذكرياتنا" class="w-full h-full object-cover hidden z-10" />
+            <div id="active-memory-fallback" class="flex flex-col items-center justify-center p-5 text-center z-0">
+              <div class="text-5xl mb-2">👑🌹</div>
+              <p class="font-royal text-xl text-[#fae5a4] font-bold mb-1" id="fallback-slot-title"></p>
+              <p class="text-xs text-[#ffe4ec]/75">اضغطي «اختيار صور من الجهاز» أو ارفعي <span dir="ltr">photo1.jpg</span> بجانب الملف</p>
+            </div>
+          </div>
+          <p id="active-memory-caption" class="font-royal text-xl text-[#fae5a4] mt-3"></p>
+        </div>
+
+        <!-- Gallery Navigation -->
+        <div class="flex items-center justify-between gap-3 mb-5">
+          <button type="button" onclick="stepGallery(-1)" aria-label="الصورة السابقة" class="w-11 h-11 rounded-full btn-burgundy font-bold text-lg cursor-pointer">→</button>
+          <div id="gallery-dots" class="flex items-center gap-2"></div>
+          <button type="button" onclick="stepGallery(1)" aria-label="الصورة التالية" class="w-11 h-11 rounded-full btn-burgundy font-bold text-lg cursor-pointer">←</button>
+        </div>
+
+        <button type="button" onclick="goToScene(4)" class="w-full py-4 px-5 rounded-full text-base sm:text-lg font-extrabold btn-gold cursor-pointer">
+          افتحي كتاب الرسالة الملكية 📜✨
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 4: ROYAL BOOK (3 PAGES) ==================== -->
+    <section id="scene-4" class="scene">
+      <div class="royal-card p-6 sm:p-7 min-h-[390px] flex flex-col justify-between text-center">
+        <div>
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#d4af37]/15 text-[#fae5a4] border border-[#d4af37]/35 mb-3">
+            📜 رسالة عيد ميلادك الملكية
+          </span>
+
+          <div class="flex justify-center gap-2 mb-4">
+            <span id="book-dot-0" class="h-1.5 w-10 rounded-full bg-[#fae5a4]"></span>
+            <span id="book-dot-1" class="h-1.5 w-6 rounded-full bg-[#d4af37]/30"></span>
+            <span id="book-dot-2" class="h-1.5 w-6 rounded-full bg-[#d4af37]/30"></span>
+          </div>
+
+          <h2 id="book-title" class="font-royal gold-text text-2xl sm:text-3xl font-bold mb-3"></h2>
+          <div id="book-body" class="font-royal text-xl sm:text-2xl leading-relaxed text-[#fff5f8] fade-in-up"></div>
+        </div>
+
+        <div class="flex items-center gap-3 mt-6">
+          <button id="book-prev-btn" type="button" onclick="flipBook(-1)" class="flex-1 py-3 px-4 rounded-full text-sm font-bold btn-burgundy cursor-pointer invisible">
+            → الصفحة السابقة
+          </button>
+          <button id="book-next-btn" type="button" onclick="flipBook(1)" class="flex-1 py-3 px-4 rounded-full text-sm font-extrabold btn-gold cursor-pointer">
+            الصفحة التالية ←
+          </button>
+        </div>
+      </div>
+
+      <div id="chest-teaser" class="hidden mt-4 royal-card p-5 text-center fade-in-up">
+        <p class="font-royal text-xl text-[#fae5a4] mb-3 leading-relaxed">
+          «لسّا ما خلصت مفاجأتك يا أميرتي... هناك صندوق كنز سري ينتظرك 🎁✨»
+        </p>
+        <button type="button" onclick="goToScene(5)" class="w-full py-4 px-5 rounded-full text-lg font-extrabold btn-gold cursor-pointer">
+          افتحي صندوق الكنز السري 🗝️👑
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== SCENE 5: TREASURE CHEST & CORONATION ==================== -->
+    <section id="scene-5" class="scene">
+      <div class="royal-card p-6 sm:p-8 text-center">
+        <div id="chest-closed-view" onclick="unlockTreasureChest()" class="cursor-pointer py-2">
+          <span class="inline-block px-3.5 py-1 rounded-full text-xs font-bold bg-[#d4af37]/15 text-[#fae5a4] border border-[#d4af37]/35 mb-3">
+            الكنز الأخير • قلب المملكة 💎
+          </span>
+          <h2 class="font-royal gold-text text-3xl font-bold mb-3">صندوق الكنز الملكي</h2>
+
+          <div class="chest-idle mx-auto w-52 h-44 flex items-center justify-center my-2">
+            <svg width="205" height="170" viewBox="0 0 220 185" fill="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="cGold" x1="20" y1="20" x2="200" y2="170" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#FAE5A4"/>
+                  <stop offset="50%" stop-color="#D4AF37"/>
+                  <stop offset="100%" stop-color="#886312"/>
+                </linearGradient>
+                <linearGradient id="cVelvet" x1="110" y1="35" x2="110" y2="165" gradientUnits="userSpaceOnUse">
+                  <stop offset="0%" stop-color="#881337"/>
+                  <stop offset="100%" stop-color="#26050f"/>
+                </linearGradient>
+              </defs>
+              <ellipse cx="110" cy="100" rx="88" ry="64" fill="rgba(212,175,55,0.16)"/>
+              <path d="M32 82C32 50 66 34 110 34C154 34 188 50 188 82H32Z" fill="url(#cVelvet)" stroke="url(#cGold)" stroke-width="4"/>
+              <rect x="30" y="82" width="160" height="78" rx="14" fill="url(#cVelvet)" stroke="url(#cGold)" stroke-width="4"/>
+              <rect x="55" y="42" width="12" height="116" fill="url(#cGold)"/>
+              <rect x="153" y="42" width="12" height="116" fill="url(#cGold)"/>
+              <rect x="28" y="79" width="164" height="9" rx="4" fill="url(#cGold)"/>
+              <circle cx="110" cy="86" r="20" fill="#1b040b" stroke="url(#cGold)" stroke-width="3.5"/>
+              <path d="M110 94C110 94 101 88.5 101 83.8C101 81.4 103 79.5 105.4 79.5C107.2 79.5 108.8 80.5 110 82C111.2 80.5 112.8 79.5 114.6 79.5C117 79.5 119 81.4 119 83.8C119 88.5 110 94 110 94Z" fill="#FAE5A4"/>
+            </svg>
+          </div>
+
+          <p class="text-sm sm:text-base font-bold text-[#ffe4ec]">
+            اضغطي على الصندوق لفتحه بالمفاتيح الذهبية ✨🗝️
+          </p>
+        </div>
+
+        <div id="chest-opened-view" class="hidden flex-col items-center fade-in-up">
+          <div class="crown-drop text-6xl mb-1">👑</div>
+          <p class="text-xs font-bold text-[#ffe4ec]/90 mb-3">تم تتويج ملكة القلب والمملكة</p>
+
+          <div class="crystal-heart px-7 py-4 rounded-full bg-gradient-to-br from-[#fb7185] via-[#be123c] to-[#3b0712] border-2 border-[#fae5a4] mb-5">
+            <div class="text-2xl mb-0.5">💎❤️💎</div>
+            <div class="font-royal text-3xl font-bold text-white drop-shadow">أميرتي المدلّلة</div>
+          </div>
+
+          <div class="w-full rounded-3xl p-5 bg-gradient-to-b from-[#490d1c]/90 to-[#14040a]/95 border border-[#d4af37] mb-5">
+            <h3 class="font-royal text-2xl text-[#fae5a4] font-bold mb-2">وعدي إلك 💌</h3>
+            <p class="font-royal text-xl leading-relaxed text-[#fff6f9]">
+              «أعدكِ أن أبقى دائماً سندكِ، وملاذكِ، ومن يزرع الابتسامة في قلبكِ مهما تغيّرت الأيام... لو كان بإمكاني أن أهديكِ العالم لفعلت، لكنني اخترت أن أصنع لكِ مملكة تكونين فيها الملكة الوحيدة 👑❤️♾️.»
+            </p>
+          </div>
+
+          <button type="button" onclick="launchCelebrationBurst()" class="w-full py-3.5 px-5 rounded-full text-base font-extrabold btn-gold cursor-pointer mb-2.5">
+            احتفلي وأرسلي قلوباً ونجوماً 🎉❤️
+          </button>
+
+          <button type="button" onclick="replayKingdom()" class="w-full py-3 px-5 rounded-full text-sm font-bold btn-burgundy cursor-pointer">
+            إعادة الرحلة من البداية 🔄✨
+          </button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    /* =========================================================================
+       1. Web Audio API Royal Ambient Synthesizer + Optional MP3 Fallback
+       ========================================================================= */
+    const RoyalAudio = (() => {
+      let ctx = null;
+      let masterGain = null;
+      let loopTimer = null;
+      let isPlaying = false;
+      let isMuted = false;
+      let volume = 0.7;
+      let mode = 'synth'; // 'synth' | 'mp3'
+      let stepIndex = 0;
+
+      // D Minor / Royal Arabic-inspired harmonic progression (Hz)
+      const chordProgression = [
+        [146.83, 220.00, 261.63, 329.63], // Dm9
+        [174.61, 220.00, 261.63, 349.23], // Fmaj7
+        [130.81, 196.00, 246.94, 329.63], // Cmaj7
+        [110.00, 164.81, 220.00, 277.18]  // A7/E
+      ];
+
+      const melodyNotes = [
+        587.33, 659.25, 783.99, 659.25,
+        698.46, 880.00, 783.99, 659.25,
+        523.25, 659.25, 783.99, 987.77,
+        880.00, 739.99, 659.25, 587.33
+      ];
+
+      function ensureContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          ctx = new AudioCtx();
+          masterGain = ctx.createGain();
+          masterGain.gain.value = isMuted ? 0 : volume * 0.28;
+          masterGain.connect(ctx.destination);
+        }
+        if (ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+      }
+
+      function playPadChord(freqs, duration = 3.1) {
+        if (!ctx || !masterGain || mode !== 'synth') return;
+        const now = ctx.currentTime;
+        freqs.forEach((f) => {
+          const osc = ctx.createOscillator();
+          const filter = ctx.createBiquadFilter();
+          const gain = ctx.createGain();
+
+          osc.type = 'triangle';
+          osc.frequency.setValueAtTime(f, now);
+
+          filter.type = 'lowpass';
+          filter.frequency.setValueAtTime(1150, now);
+
+          gain.gain.setValueAtTime(0.0001, now);
+          gain.gain.linearRampToValueAtTime(0.08, now + 0.55);
+          gain.gain.exponentialRampToValueAtTime(0.0008, now + duration);
+
+          osc.connect(filter);
+          filter.connect(gain);
+          gain.connect(masterGain);
+
+          osc.start(now);
+          osc.stop(now + duration + 0.05);
+        });
+      }
+
+      function playChimeNote(freq) {
+        if (!ctx || !masterGain || mode !== 'synth') return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+
+        osc.type = 'sine';
+        osc.frequency.setValueAtTime(freq, now);
+
+        gain.gain.setValueAtTime(0.0001, now);
+        gain.gain.linearRampToValueAtTime(0.14, now + 0.03);
+        gain.gain.exponentialRampToValueAtTime(0.0008, now + 1.35);
+
+        osc.connect(gain);
+        gain.connect(masterGain);
+
+        osc.start(now);
+        osc.stop(now + 1.4);
+      }
+
+      function startSynthLoop() {
+        stopSynthLoop();
+        const tick = () => {
+          if (!isPlaying || mode !== 'synth') return;
+          if (stepIndex % 4 === 0) {
+            const chord = chordProgression[(stepIndex / 4) % chordProgression.length];
+            playPadChord(chord, 3.2);
+          }
+          playChimeNote(melodyNotes[stepIndex % melodyNotes.length]);
+          stepIndex++;
+        };
+        tick();
+        loopTimer = setInterval(tick, 780);
+      }
+
+      function stopSynthLoop() {
+        if (loopTimer) {
+          clearInterval(loopTimer);
+          loopTimer = null;
+        }
+      }
+
+      function syncUI() {
+        const eq = document.getElementById('eq-box');
+        const label = document.getElementById('audio-status-text');
+        const muteBtn = document.getElementById('mute-btn');
+
+        eq.classList.toggle('eq-active', isPlaying && !isMuted);
+        label.textContent = isPlaying
+          ? (mode === 'mp3' ? 'MP3 يعمل 🎶' : 'الموسيقى تعمل 🎶')
+          : 'تشغيل الموسيقى';
+        muteBtn.textContent = isMuted ? '🔇' : '🔊';
+      }
+
+      return {
+        play() {
+          ensureContext();
+          const mp3El = document.getElementById('custom-mp3-player');
+          isPlaying = true;
+
+          if (mode === 'mp3' && mp3El.src) {
+            mp3El.volume = isMuted ? 0 : volume;
+            mp3El.play().then(() => {
+              stopSynthLoop();
+              syncUI();
+            }).catch(() => {
+              mode = 'synth';
+              startSynthLoop();
+              syncUI();
+            });
+          } else {
+            startSynthLoop();
+            syncUI();
+          }
+        },
+        pause() {
+          isPlaying = false;
+          stopSynthLoop();
+          const mp3El = document.getElementById('custom-mp3-player');
+          try { mp3El.pause(); } catch (_) {}
+          syncUI();
+        },
+        toggle() {
+          if (isPlaying) this.pause();
+          else this.play();
+        },
+        toggleMute() {
+          isMuted = !isMuted;
+          if (masterGain && ctx) {
+            masterGain.gain.setTargetAtTime(isMuted ? 0 : volume * 0.28, ctx.currentTime, 0.05);
+          }
+          const mp3El = document.getElementById('custom-mp3-player');
+          mp3El.muted = isMuted;
+          syncUI();
+        },
+        setVolume(val) {
+          volume = Math.max(0, Math.min(1, Number(val) / 100));
+          if (masterGain && ctx) {
+            masterGain.gain.setTargetAtTime(isMuted ? 0 : volume * 0.28, ctx.currentTime, 0.05);
+          }
+          const mp3El = document.getElementById('custom-mp3-player');
+          mp3El.volume = isMuted ? 0 : volume;
+        },
+        useCustomMp3(url) {
+          const mp3El = document.getElementById('custom-mp3-player');
+          mp3El.src = url;
+          mode = 'mp3';
+          this.play();
+        },
+        useSynth() {
+          const mp3El = document.getElementById('custom-mp3-player');
+          try { mp3El.pause(); } catch (_) {}
+          mode = 'synth';
+          if (isPlaying) startSynthLoop();
+          syncUI();
+        },
+        chimeCelebration() {
+          ensureContext();
+          if (isMuted) return;
+          [587.33, 739.99, 880, 1174.66].forEach((n, i) => {
+            setTimeout(() => playChimeNote(n), i * 110);
+          });
+        }
+      };
+    })();
+
+    function toggleRoyalAudio() { RoyalAudio.toggle(); }
+    function toggleMuteAudio() { RoyalAudio.toggleMute(); }
+    function updateVolumeFromSlider(val) {
+      document.getElementById('vol-readout').textContent = `${val}%`;
+      RoyalAudio.setVolume(val);
+    }
+    function toggleAudioDrawer() {
+      document.getElementById('audio-drawer').classList.toggle('hidden');
+    }
+    function applyCustomMp3() {
+      const input = document.getElementById('custom-mp3-input');
+      const feedback = document.getElementById('audio-feedback');
+      const url = input.value.trim();
+      if (!url) {
+        feedback.textContent = 'أدخلي رابط MP3 صحيح أولاً.';
+        return;
+      }
+      feedback.textContent = 'جاري تشغيل ملف MP3... إذا تعذّر سيبقى المُركّب الملكي شغّالاً.';
+      RoyalAudio.useCustomMp3(url);
+    }
+    function resetToSynthAudio() {
+      RoyalAudio.useSynth();
+      document.getElementById('audio-feedback').textContent = 'تمت العودة إلى المُركّب الصوتي الملكي.';
+    }
+
+    /* =========================================================================
+       2. Navigation & Gameplay State
+       ========================================================================= */
+    const stageLabels = {
+      1: '👑 بوابة المملكة',
+      2: '🗝️ مفاتيح الحب الثلاثة',
+      3: '🌹 قاعة الذكريات',
+      4: '📜 كتاب الرسالة الملكية',
+      5: '💎 الكنز السري والتتويج'
+    };
+
+    let currentScene = 1;
+
+    function goToScene(num) {
+      const prev = document.getElementById(`scene-${currentScene}`);
+      const next = document.getElementById(`scene-${num}`);
+      if (!next) return;
+
+      document.getElementById('stage-indicator').textContent = stageLabels[num] || '👑 مملكة أميرتي';
+
+      if (prev) {
+        prev.classList.remove('visible');
+        setTimeout(() => {
+          prev.classList.remove('active');
+          next.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+          requestAnimationFrame(() => next.classList.add('visible'));
+        }, 240);
+      }
+      currentScene = num;
+    }
+
+    function enterKingdom() {
+      RoyalAudio.play();
+      RoyalAudio.chimeCelebration();
+      launchCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2, 36);
+      goToScene(2);
+    }
+
+    /* =========================================================================
+       3. Riddles & 3 Golden Keys
+       ========================================================================= */
+    const riddles = [
+      {
+        q: 'من هي صاحبة أجمل ضحكة تسرق قلبي كل يوم؟ 💕',
+        options: ['أنا أميرتك المدلّلة 👑', 'أجمل إنسانة بالكون ✨', 'ملكتك للأبد ❤️'],
+        note: 'إجابة ملكية بامتياز! ضحكتكِ هي أجمل لحن يعزفه قلبي، وبهذا نلتِ المفتاح الذهبي الأول 🗝️👑'
+      },
+      {
+        q: 'شو أكتر شي يخلّي أي يوم عادي يتحوّل لعيد؟ 🌟',
+        options: ['رسالة أو صوت منك 💌', 'ضحكتنا سوا 😊', 'وجودك بحياتي 🌹'],
+        note: 'صدقتِ يا روح قلبي! وجودكِ يحوّل أي لحظة إلى عيدٍ لا ينتهي.. هذا المفتاح الذهبي الثاني 🗝️💖'
+      },
+      {
+        q: 'كم تستحق أميرتي من السعادة والحب في عامها الجديد؟ 🎂',
+        options: ['بلا حدود ولا نهاية ♾️❤️', 'قد السما ونجومها ✨', 'أكتر مما تتخيّل 👑'],
+        note: 'تستحقين سعادةً بحجم السماء وحباً بلا نهاية! اكتملت المفاتيح الثلاثة وانفتحت قاعة الذكريات 🏰🗝️'
+      }
+    ];
+
+    let riddleIndex = 0;
+    let unlockedKeys = [false, false, false];
+
+    function renderRiddle() {
+      const item = riddles[riddleIndex];
+      document.getElementById('riddle-counter').textContent = `${riddleIndex + 1} / ${riddles.length}`;
+      document.getElementById('riddle-question').textContent = item.q;
+
+      const optionsWrap = document.getElementById('riddle-options');
+      optionsWrap.innerHTML = '';
+      document.getElementById('riddle-reveal').classList.add('hidden');
+      document.getElementById('riddle-next-btn').classList.add('hidden');
+
+      item.options.forEach((opt) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'w-full py-3.5 px-4 rounded-2xl text-sm sm:text-base font-bold btn-burgundy cursor-pointer';
+        btn.textContent = opt;
+        btn.onclick = () => pickRiddleOption(btn, item.note);
+        optionsWrap.appendChild(btn);
+      });
+    }
+
+    function pickRiddleOption(btnEl, note) {
+      document.querySelectorAll('#riddle-options button').forEach((b) => {
+        b.classList.remove('btn-gold');
+        b.classList.add('btn-burgundy');
+      });
+      btnEl.classList.remove('btn-burgundy');
+      btnEl.classList.add('btn-gold');
+
+      unlockedKeys[riddleIndex] = true;
+      const keyCard = document.getElementById(`key-card-${riddleIndex + 1}`);
+      if (keyCard) keyCard.classList.add('unlocked');
+
+      RoyalAudio.chimeCelebration();
+      const rect = btnEl.getBoundingClientRect();
+      launchCelebrationBurst(rect.left + rect.width / 2, rect.top + rect.height / 2, 24);
+
+      const reveal = document.getElementById('riddle-reveal');
+      reveal.textContent = note;
+      reveal.classList.remove('hidden');
+
+      const nextBtn = document.getElementById('riddle-next-btn');
+      nextBtn.textContent = riddleIndex < riddles.length - 1 ? 'السؤال التالي ✨' : 'ادخلي قاعة الذكريات 🌹✨';
+      nextBtn.classList.remove('hidden');
+    }
+
+    function advanceRiddle() {
+      if (riddleIndex < riddles.length - 1) {
+        riddleIndex++;
+        renderRiddle();
+      } else {
+        goToScene(3);
+      }
+    }
+
+    /* =========================================================================
+       4. Gallery (5 Slots: ./photo1.jpg..photo5.jpg + Local Picker + Storage)
+       ========================================================================= */
+    const STORAGE_KEY = 'princess_kingdom_photos_v1';
+    const galleryCaptions = [
+      'الذكرى الأولى • إشراقة أميرتي 👑✨',
+      'الذكرى الثانية • فرحة الميلاد 🎂🌹',
+      'الذكرى الثالثة • بريق لا يُنسى 💖',
+      'الذكرى الرابعة • نور عيني 🌟',
+      'الذكرى الخامسة • تاج قلبي للأبد 👑❤️'
+    ];
+
+    let localPhotos = new Array(5).fill(null);
+    let activePhotoIdx = 0;
+
+    function loadStoredPhotos() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length === 5) {
+            localPhotos = parsed;
+          }
+        }
+      } catch (_) {}
+    }
+
+    function handleLocalPhotosPicked(event) {
+      const files = Array.from(event.target.files || []).slice(0, 5);
+      if (!files.length) return;
+
+      let loadedCount = 0;
+      files.forEach((file, idx) => {
+        const reader = new FileReader();
+        reader.onload = (e) => {
+          localPhotos[idx] = e.target.result;
+          loadedCount++;
+          if (loadedCount === files.length) {
+            try {
+              localStorage.setItem(STORAGE_KEY, JSON.stringify(localPhotos));
+            } catch (_) {
+              // If storage quota is exceeded on large photos, keep in memory for this session
+            }
+            activePhotoIdx = 0;
+            renderGallery();
+            launchCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2, 24);
+          }
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+
+    function clearSavedLocalPhotos() {
+      localPhotos = new Array(5).fill(null);
+      try { localStorage.removeItem(STORAGE_KEY); } catch (_) {}
+      activePhotoIdx = 0;
+      renderGallery();
+    }
+
+    function renderGallery() {
+      const strip = document.getElementById('photo-slots-strip');
+      const dots = document.getElementById('gallery-dots');
+      strip.innerHTML = '';
+      dots.innerHTML = '';
+
+      for (let i = 0; i < 5; i++) {
+        const slotBtn = document.createElement('button');
+        slotBtn.type = 'button';
+        const isActive = i === activePhotoIdx;
+        slotBtn.className = `aspect-square rounded-xl overflow-hidden border-2 flex items-center justify-center text-xs font-bold cursor-pointer ${
+          isActive ? 'border-[#fae5a4] shadow-[0_0_12px_rgba(250,229,164,0.6)]' : 'border-[#d4af37]/35 bg-[#1a050d]'
+        }`;
+        slotBtn.onclick = () => {
+          activePhotoIdx = i;
+          renderGallery();
+        };
+
+        const srcCandidate = localPhotos[i] || `./photo${i + 1}.jpg`;
+        const thumbImg = document.createElement('img');
+        thumbImg.src = srcCandidate;
+        thumbImg.alt = `صورة ${i + 1}`;
+        thumbImg.className = 'w-full h-full object-cover';
+        thumbImg.onerror = () => {
+          thumbImg.remove();
+          slotBtn.innerHTML = `<span class="text-[#fae5a4]">${i + 1}</span>`;
+        };
+        slotBtn.appendChild(thumbImg);
+        strip.appendChild(slotBtn);
+
+        const dot = document.createElement('span');
+        dot.className = `h-2.5 rounded-full transition-all cursor-pointer ${
+          isActive ? 'w-7 bg-[#fae5a4]' : 'w-2.5 bg-[#d4af37]/35'
+        }`;
+        dot.onclick = () => {
+          activePhotoIdx = i;
+          renderGallery();
+        };
+        dots.appendChild(dot);
+      }
+
+      const mainImg = document.getElementById('active-memory-img');
+      const fallback = document.getElementById('active-memory-fallback');
+      const caption = document.getElementById('active-memory-caption');
+      const fallbackTitle = document.getElementById('fallback-slot-title');
+
+      caption.textContent = galleryCaptions[activePhotoIdx];
+      fallbackTitle.textContent = `الذكرى ${activePhotoIdx + 1} من 5`;
+
+      const candidate = localPhotos[activePhotoIdx] || `./photo${activePhotoIdx + 1}.jpg`;
+      mainImg.classList.add('hidden');
+      fallback.classList.remove('hidden');
+
+      mainImg.onload = () => {
+        mainImg.classList.remove('hidden');
+        fallback.classList.add('hidden');
+      };
+      mainImg.onerror = () => {
+        mainImg.classList.add('hidden');
+        fallback.classList.remove('hidden');
+      };
+      mainImg.src = candidate;
+    }
+
+    function stepGallery(delta) {
+      activePhotoIdx = (activePhotoIdx + delta + 5) % 5;
+      RoyalAudio.chimeCelebration();
+      renderGallery();
+    }
+
+    /* =========================================================================
+       5. Royal Book (3 Pages, No Birth Date)
+       ========================================================================= */
+    const bookPages = [
+      {
+        title: 'الصفحة الأولى • إلى أميرتي المدلّلة 👑❤️',
+        text: 'كل عام وأنتِ أجمل أقداري وأرقّ حكاية في قلبي ✨🌹. في يوم ميلادكِ لا أحتفل بيومٍ يمرّ، بل أحتفل بنورٍ أضاء حياتي وغيّر كل تفاصيلها للأجمل 💖🎂.'
+      },
+      {
+        title: 'الصفحة الثانية • تفاصيل السعادة 💫💕',
+        text: 'معكِ أدركت أن السعادة ليست في الأشياء الكبيرة، بل في صوتكِ، وضحكتكِ، وتلك اللحظات الصغيرة التي تجعل قلبي يطمئن 🏰✨. وجودكِ بجانبي نعمة أحمد الله عليها كل يوم 💕.'
+      },
+      {
+        title: 'الصفحة الثالثة • أمنيتي لكِ 👑💖',
+        text: 'أتمنى لكِ عاماً يشبه نقاء قلبكِ وجمال روحكِ، مليئاً بالنجاح، والفرح، والراحة التي تستحقينها 👑🌟. كل عام وأنتِ أميرتي المدلّلة وبخيرٍ دائم ❤️🎁.'
+      }
+    ];
+
+    let bookPageIndex = 0;
+
+    function renderBook() {
+      const page = bookPages[bookPageIndex];
+      document.getElementById('book-title').textContent = page.title;
+
+      const bodyEl = document.getElementById('book-body');
+      bodyEl.classList.remove('fade-in-up');
+      void bodyEl.offsetWidth;
+      bodyEl.textContent = page.text;
+      bodyEl.classList.add('fade-in-up');
+
+      for (let i = 0; i < 3; i++) {
+        const dot = document.getElementById(`book-dot-${i}`);
+        if (i === bookPageIndex) {
+          dot.className = 'h-1.5 w-10 rounded-full bg-[#fae5a4] transition-all';
+        } else {
+          dot.className = 'h-1.5 w-6 rounded-full bg-[#d4af37]/30 transition-all';
+        }
+      }
+
+      const prevBtn = document.getElementById('book-prev-btn');
+      const nextBtn = document.getElementById('book-next-btn');
+      prevBtn.classList.toggle('invisible', bookPageIndex === 0);
+
+      if (bookPageIndex === bookPages.length - 1) {
+        nextBtn.textContent = 'اكتملت الرسالة ❤️';
+        document.getElementById('chest-teaser').classList.remove('hidden');
+      } else {
+        nextBtn.textContent = 'الصفحة التالية ←';
+      }
+    }
+
+    function flipBook(delta) {
+      const nextIdx = bookPageIndex + delta;
+      if (nextIdx >= 0 && nextIdx < bookPages.length) {
+        bookPageIndex = nextIdx;
+        RoyalAudio.chimeCelebration();
+        renderBook();
+      } else if (nextIdx >= bookPages.length) {
+        const teaser = document.getElementById('chest-teaser');
+        teaser.classList.remove('hidden');
+        teaser.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }
+
+    /* =========================================================================
+       6. Secret Treasure Chest Finale
+       ========================================================================= */
+    function unlockTreasureChest() {
+      RoyalAudio.play();
+      RoyalAudio.chimeCelebration();
+      launchCelebrationBurst(window.innerWidth / 2, window.innerHeight / 2, 65);
+
+      document.getElementById('chest-closed-view').classList.add('hidden');
+      const opened = document.getElementById('chest-opened-view');
+      opened.classList.remove('hidden');
+      opened.classList.add('flex');
+    }
+
+    function launchCelebrationBurst(cx = window.innerWidth / 2, cy = window.innerHeight / 2, count = 55) {
+      const glyphs = ['👑', '❤️', '✨', '🌹', '💎', '💖'];
+      for (let i = 0; i < count; i++) {
+        const angle = Math.random() * Math.PI * 2;
+        const speed = Math.random() * 6 + 1.8;
+        burstParticles.push({
+          x: cx,
+          y: cy,
+          vx: Math.cos(angle) * speed,
+          vy: Math.sin(angle) * speed - 1.8,
+          alpha: 1,
+          decay: Math.random() * 0.015 + 0.01,
+          size: Math.random() * 14 + 14,
+          glyph: glyphs[Math.floor(Math.random() * glyphs.length)]
+        });
+      }
+    }
+
+    function replayKingdom() {
+      riddleIndex = 0;
+      unlockedKeys = [false, false, false];
+      bookPageIndex = 0;
+      activePhotoIdx = 0;
+
+      for (let i = 1; i <= 3; i++) {
+        document.getElementById(`key-card-${i}`).classList.remove('unlocked');
+      }
+
+      document.getElementById('chest-teaser').classList.add('hidden');
+      document.getElementById('chest-closed-view').classList.remove('hidden');
+      const opened = document.getElementById('chest-opened-view');
+      opened.classList.add('hidden');
+      opened.classList.remove('flex');
+
+      renderRiddle();
+      renderGallery();
+      renderBook();
+      goToScene(1);
+    }
+
+    /* =========================================================================
+       7. Ambient Gold Stars & Rose Petals Canvas
+       ========================================================================= */
+    const canvas = document.getElementById('ambient-canvas');
+    const ctx = canvas.getContext('2d');
+    let cw = (canvas.width = window.innerWidth);
+    let ch = (canvas.height = window.innerHeight);
+
+    window.addEventListener('resize', () => {
+      cw = canvas.width = window.innerWidth;
+      ch = canvas.height = window.innerHeight;
+    });
+
+    const ambient = Array.from({ length: 50 }, (_, i) => ({
+      x: Math.random() * cw,
+      y: Math.random() * ch,
+      r: Math.random() * 2.2 + 0.8,
+      vy: Math.random() * 0.45 + 0.15,
+      phase: Math.random() * Math.PI * 2,
+      petal: i % 5 === 0,
+      alpha: Math.random() * 0.7 + 0.25
+    }));
+
+    const burstParticles = [];
+
+    function renderParticles() {
+      ctx.clearRect(0, 0, cw, ch);
+
+      ambient.forEach((p) => {
+        p.phase += 0.02;
+        p.y += p.petal ? p.vy * 1.3 : -p.vy;
+        p.x += Math.sin(p.phase) * 0.35;
+
+        if (p.y < -16) p.y = ch + 16;
+        if (p.y > ch + 16) p.y = -16;
+
+        ctx.save();
+        ctx.globalAlpha = p.alpha;
+        if (p.petal) {
+          ctx.translate(p.x, p.y);
+          ctx.rotate(p.phase);
+          ctx.fillStyle = '#e11d48';
+          ctx.beginPath();
+          ctx.ellipse(0, 0, p.r * 2.4, p.r * 1.1, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = '#fae5a4';
+          ctx.shadowBlur = 8;
+          ctx.shadowColor = '#d4af37';
+          ctx.beginPath();
+          ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+      });
+
+      for (let i = burstParticles.length - 1; i >= 0; i--) {
+        const b = burstParticles[i];
+        b.x += b.vx;
+        b.y += b.vy;
+        b.vy += 0.085;
+        b.alpha -= b.decay;
+        if (b.alpha <= 0) {
+          burstParticles.splice(i, 1);
+          continue;
+        }
+        ctx.save();
+        ctx.globalAlpha = b.alpha;
+        ctx.font = `${b.size}px sans-serif`;
+        ctx.fillText(b.glyph, b.x, b.y);
+        ctx.restore();
+      }
+
+      requestAnimationFrame(renderParticles);
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      loadStoredPhotos();
+      renderRiddle();
+      renderGallery();
+      renderBook();
+      renderParticles();
+    });
+  </script>
+</body>
+</html>

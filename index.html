@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#270b24">
+<title>مملكة أميرتي المدلّلة ♛</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800&display=swap');
+:root{--wine:#260b24;--wine2:#571a3b;--gold:#f1d28a;--pink:#f5bfd0;--cream:#fff5e9}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;min-height:100vh;color:var(--cream);font-family:Cairo,Arial,sans-serif;background:radial-gradient(ellipse at 50% 0%,#71304f 0,#32102d 48%,#100714 100%);overflow-x:hidden}
+#stars{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}.star{position:absolute;color:#ffe4a3;animation:twinkle 3s infinite ease-in-out}@keyframes twinkle{50%{opacity:.18;transform:scale(.6)}}
+main{position:relative;z-index:1;width:min(820px,93%);margin:24px auto 55px}.panel{position:relative;overflow:hidden;border:1px solid #e8c56d88;background:linear-gradient(145deg,#54152fdf,#210a22f2);border-radius:28px;padding:clamp(20px,5vw,42px);box-shadow:0 20px 70px #09020b99;text-align:center;min-height:470px;display:flex;flex-direction:column;align-items:center;justify-content:center}
+.hero-bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.19;z-index:-1;filter:saturate(.9)}
+.crown{font-size:55px;filter:drop-shadow(0 0 15px #f5d47c)}h1,h2{font-family:Amiri,serif;color:var(--gold);margin:8px 0 14px}h1{font-size:clamp(35px,8vw,59px)}h2{font-size:clamp(28px,6vw,42px)}p{line-height:2;font-size:16px;max-width:660px}.muted{color:#e9cbd6}.btn{border:1px solid var(--gold);border-radius:999px;padding:12px 24px;background:linear-gradient(135deg,#f4d88d,#b98536);color:#3a1025;font:700 15px Cairo;cursor:pointer;margin:7px;box-shadow:0 5px 20px #0005;transition:.2s}.btn:hover{transform:translateY(-3px);filter:brightness(1.08)}.btn.secondary{background:#ffffff08;color:var(--gold)}.hidden{display:none!important}
+.progress{height:7px;background:#ffffff20;border-radius:20px;overflow:hidden;width:100%;margin:0 0 24px}.progress span{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--pink),var(--gold));transition:.4s}
+.message{border:1px dashed var(--gold);border-radius:18px;padding:17px;margin:14px 0;background:#ffffff0a;max-width:650px;width:100%}.choices{display:grid;gap:10px;width:min(490px,100%);margin:16px auto}.choice{padding:12px;border:1px solid #e8c56d88;border-radius:14px;background:#ffffff0c;color:var(--cream);font:600 15px Cairo;cursor:pointer}.choice:hover{background:#ffffff20}
+.keyrow{display:flex;gap:14px;justify-content:center;font-size:34px;margin:15px}.key{opacity:.25;filter:grayscale(1)}.key.got{opacity:1;filter:drop-shadow(0 0 9px #f5d47c)}
+.book{background:#f7e8c9;color:#4b1a2c;border-radius:10px;padding:22px;max-width:590px;min-height:170px;box-shadow:inset 8px 0 0 #d8bd8d,0 10px 30px #0006;font-family:Amiri,serif;font-size:21px;line-height:1.9}
+.photo-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(125px,1fr));gap:12px;width:100%;margin:14px 0}.photo-frame{padding:6px;background:linear-gradient(135deg,#f4d88d,#8d5a25,#f4d88d);border-radius:15px;box-shadow:0 8px 22px #0006}.photo-frame img{display:block;width:100%;height:190px;object-fit:cover;border-radius:10px}.photo-caption{font-size:12px;color:#fff0d2;margin:6px 2px 0}
+.scene-photo{width:100%;max-height:210px;object-fit:cover;border-radius:17px;border:1px solid #e8c56d99;box-shadow:0 10px 30px #0006;margin:12px 0}
+.chest{font-size:92px;cursor:pointer;filter:drop-shadow(0 0 18px #eac66c);transition:.4s}.chest:hover{transform:scale(1.08)}.portrait-final{width:min(235px,65vw);height:235px;object-fit:cover;border-radius:50%;border:5px solid var(--gold);box-shadow:0 0 0 8px #e8c56d33,0 0 35px #f3b7c9aa;margin:12px auto}
+footer{color:#d8b9c7;text-align:center;font-size:12px;margin-top:18px}input{padding:10px;border-radius:10px;border:1px solid var(--gold);background:#2d1024;color:white;font:15px Cairo}
+@media(max-width:480px){.panel{min-height:510px;padding:20px 15px}.photo-frame img{height:155px}.book{font-size:19px;padding:17px}}
+</style>
+</head>
+<body>
+<div id="stars"></div>
+<main>
+<section class="panel" id="welcome">
+<img class="hero-bg" src="assets/castle_moon.webp" alt="">
+<div class="crown">♛</div>
+<h1>مملكة أميرتي المدلّلة</h1>
+<p>في ليلةٍ تشبه الحكايات، وُلدت أميرة تستحق أن يُبنى لها عالم كامل…</p>
+<p class="muted">بوابتكِ تنتظركِ، والنجوم كلّها الليلة تلمع لأجلكِ.</p>
+<button class="btn" onclick="start()">ادخلي مملكتكِ ✨</button>
+<button class="btn secondary" onclick="music()">♪ افتحي موسيقى المملكة</button>
+<p class="muted" style="font-size:12px">اضغطي على زر الموسيقى لفتح الأغنية.</p>
+</section>
+
+<section class="panel hidden" id="game">
+<div class="progress"><span id="bar"></span></div><div id="stage"></div>
+</section>
+<footer>صُنعت بحب… لأميرة واحدة فقط ❤️</footer>
+</main>
+<script>
+const song='https://www.youtube.com/watch?v=6-WxgH-bsDE';
+const portraits=[
+'assets/princess_portrait_1.webp','assets/princess_portrait_2.webp',
+'assets/princess_portrait_3.webp','assets/princess_portrait_4.webp',
+'assets/princess_portrait_5.webp'
+];
+const pages=[
+'يا أميرتي المدلّلة، في يوم ميلادكِ لا أريد أن أقول لكِ كل عام وأنتِ بخير فقط… أريد أن أذكّركِ أنكِ فرحةٌ تأتي معها الأشياء الجميلة، وأن وجودكِ يجعل الأيام العادية تشبه الأعياد.',
+'أحب تفاصيلكِ الصغيرة، ضحكتكِ التي تغيّر مزاج يومٍ كامل، وطريقتكِ التي تجعل للكلام معنى آخر. قد لا تكون الكلمات كافية لوصف مكانتكِ، لكنني سأظل أحاول أن أكتب لكِ ما يليق بقلبكِ.',
+'أتمنى أن تحمل سنتكِ الجديدة أبواباً مفتوحة، وأحلاماً تتحقق، وراحةً لا تغيب عن قلبكِ. وإذا تعبتِ يوماً، تذكّري أن هناك قلباً يتمنى لكِ الخير والسعادة دائماً.',
+'كل عام وأنتِ الحكاية الأجمل، والصدفة التي صارت نعمة، والأميرة التي تستحق من الدنيا أجمل ما فيها. عيد ميلاد سعيد يا أميرتي المدلّلة. ❤️'
+];
+let step=0,keys=0,page=0;
+const stage=document.getElementById('stage');
+function start(){document.getElementById('welcome').classList.add('hidden');document.getElementById('game').classList.remove('hidden');render();window.scrollTo({top:0,behavior:'smooth'})}
+function music(){window.open(song,'_blank','noopener')}
+function progress(n){document.getElementById('bar').style.width=(n/5*100)+'%'}
+function render(){
+ progress(step);
+ const panel=document.getElementById('game');
+ const old=panel.querySelector('.hero-bg');if(old)old.remove();
+ const bgs=['assets/royal_hall.jpeg','assets/rose_gallery.jpeg','assets/magic_book.jpeg','assets/golden_corridor.jpeg','assets/treasure_chest.jpeg'];
+ const bg=document.createElement('img');bg.className='hero-bg';bg.src=bgs[Math.min(step,4)];bg.alt='مشهد من المملكة';panel.prepend(bg);
+ if(step===0)stage.innerHTML=`<div class="crown">🏰</div><h2>المرحلة الأولى — بوابة المملكة</h2><img class="scene-photo" src="assets/winter_castle.jpeg" alt="قلعة الأميرة"><p>وصلتِ إلى مملكتكِ يا أميرة… لكن البوابة لا تفتح إلا بابتسامتكِ.</p><div class="message">«مستعدة تدخلي مملكتك يا أميرتي؟»</div><button class="btn" onclick="next()">افتحي البوابة الذهبية</button>`;
+ if(step===1)stage.innerHTML=`<div class="crown">👑</div><h2>المرحلة الثانية — اختبار الأميرة</h2><p>اختاري الإجابة الأقرب لقلبكِ، وكل اختيار يخبّئ لكِ مفاجأة.</p><div class="message" id="quiz">لو كان يومنا حكاية، شو بتحبي يكون عنوانها؟</div><div class="choices"><button class="choice" onclick="answer('حكاية ما بتنتهي ❤️')">حكاية ما بتنتهي ❤️</button><button class="choice" onclick="answer('ضحكة وذكريات ومغامرات ✨')">ضحكة وذكريات ومغامرات ✨</button><button class="choice" onclick="answer('أنا وإنت… وهذا بكفّي 💗')">أنا وإنت… وهذا بكفّي 💗</button></div><div id="quizresult"></div>`;
+ if(step===2)stage.innerHTML=`<div class="crown">🗝️</div><h2>المرحلة الثالثة — مفاتيح الحب</h2><p>اجمعي المفاتيح الثلاثة لتفتحي طريق الكنز الملكي.</p><div class="keyrow">${[0,1,2].map(i=>`<span class="key ${i<keys?'got':''}">🗝️</span>`).join('')}</div><div class="message">${keys===0?'المفتاح الأول: لأن ابتسامتكِ تجعل العالم ألطف.':keys===1?'المفتاح الثاني: لأن وجودكِ وحده يصنع فرقاً جميلاً.':'المفتاح الثالث: لأنكِ أنتِ… وهذا أجمل سبب.'}</div><button class="btn" onclick="getKey()" ${keys>=3?'disabled':''}>التقطي المفتاح ✨</button>${keys>=3?'<button class="btn" onclick="next()">إلى قاعة الذكريات</button>':''}`;
+ if(step===3)stage.innerHTML=`<div class="crown">📖</div><h2>المرحلة الرابعة — كتاب الذكريات</h2><p>كل صفحة وعدٌ بأن القادم يحمل حكايات أجمل.</p><div class="photo-grid">${portraits.map((src,i)=>`<div class="photo-frame"><img src="${src}" alt="صورة من ذكريات الأميرة ${i+1}"><div class="photo-caption">ذكرى من حكايتنا ♡</div></div>`).join('')}</div><div class="book" id="book">${pages[page]}</div><p class="muted">الصفحة ${page+1} من ${pages.length}</p><button class="btn" onclick="turnPage()">${page===pages.length-1?'أغلقي الكتاب':'الصفحة التالية ←'}</button>${page===pages.length-1?'<button class="btn secondary" onclick="next()">اكتشفي الكنز</button>':''}`;
+ if(step===4)stage.innerHTML=`<div class="crown">🎁</div><h2>المرحلة الأخيرة — صندوق الكنز</h2><p>وصلتِ إلى الكنز! اضغطي على الصندوق ليفتح لكِ آخر أسرار المملكة.</p><img class="scene-photo" src="assets/treasure_chest.jpeg" alt="صندوق الكنز"><div class="chest" onclick="openChest()">🎁</div><div id="treasure"></div>`;
+}
+function next(){step++;render();window.scrollTo({top:0,behavior:'smooth'})}
+function answer(msg){document.getElementById('quizresult').innerHTML=`<div class="message">✨ ${msg}<br>إجابتكِ جميلة… تستحقين نجمة ذهبية ورسالة تقول: وجودكِ أجمل حظ.</div><button class="btn" onclick="next()">تابعي الرحلة</button>`;document.querySelectorAll('.choice').forEach(x=>x.disabled=true)}
+function getKey(){if(keys<3)keys++;render()}
+function turnPage(){if(page<pages.length-1){page++;render()}else{next()}}
+function openChest(){
+ document.getElementById('treasure').innerHTML=`<div class="message"><div style="font-size:48px">💖</div><h2>قلب المملكة</h2><img class="portrait-final" src="${portraits[4]}" alt="أميرتي المدللة"><p>يا أميرتي المدلّلة، لم تكن هذه المملكة مجرد لعبة، بل عالم صغير صنعته لأقول لكِ إنكِ تستحقين أجمل ما في الدنيا.</p><p>أعدكِ أن أظل أتمنى لكِ الفرح، وأن أحتفل بأحلامكِ، وأن أذكّركِ دائماً كم أنتِ غالية. لو كان بإمكاني أن أهديكِ العالم، لفعلت… لكنني اخترت أن أصنع لكِ عالماً صغيراً، تكونين فيه الملكة الوحيدة.</p><div class="crown">👑</div><h2>كل عام وإنتِ أميرتي المدلّلة</h2><p>وكل عام وإنتِ أحلى حكاية بحياتي. ❤️</p><label for="birthday">تاريخ ميلادكِ لبدء عدّاد الذكريات:</label><br><input type="date" id="birthday"><p id="counter" class="muted"></p><button class="btn" onclick="countDays()">ابدئي عدّاد الذكريات</button></div>`;
+ document.querySelector('.chest').style.transform='scale(1.15)';
+}
+function countDays(){const v=document.getElementById('birthday').value;if(!v)return;const d=new Date(v+'T00:00:00');const now=new Date();let nextDate=new Date(now.getFullYear(),d.getMonth(),d.getDate());if(nextDate<now)nextDate.setFullYear(now.getFullYear()+1);const days=Math.ceil((nextDate-now)/86400000);document.getElementById('counter').textContent=`باقي ${days} يوم على عيد ميلادكِ القادم… وكل يوم بينهما حكاية جديدة. ❤️`}
+for(let i=0;i<65;i++){const s=document.createElement('span');s.className='star';s.textContent=Math.random()>.5?'✦':'·';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.fontSize=(8+Math.random()*15)+'px';s.style.animationDelay=Math.random()*3+'s';document.getElementById('stars').appendChild(s)}
+</script>
+</body></html>

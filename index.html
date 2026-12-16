@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مملكة أميرتي المدلّلة</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;900&display=swap');
+
+:root {
+  --gold:#e8c779;
+  --dark:#10090d;
+  --wine:#4b1027;
+  --rose:#d98b9e;
+}
+*{box-sizing:border-box}
+body{
+  margin:0;
+  color:#fff5e6;
+  font-family:'Cairo',sans-serif;
+  background:
+    radial-gradient(ellipse at top,#451326 0%,#190b13 50%,#080609 100%);
+  min-height:100vh;
+  overflow-x:hidden;
+}
+button{
+  font-family:inherit;
+  cursor:pointer;
+}
+.screen{
+  display:none;
+  min-height:100vh;
+  padding:35px 18px;
+  text-align:center;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  animation:appear .8s ease;
+}
+.screen.active{display:flex}
+@keyframes appear{
+  from{opacity:0;transform:translateY(15px)}
+  to{opacity:1;transform:translateY(0)}
+}
+.eyebrow{
+  color:var(--gold);
+  letter-spacing:4px;
+  font-size:12px;
+}
+h1,h2{
+  font-family:'Amiri',serif;
+  color:var(--gold);
+  text-shadow:0 0 25px #dba84b55;
+}
+h1{font-size:clamp(38px,9vw,70px);margin:12px 0}
+h2{font-size:clamp(30px,7vw,46px)}
+p{line-height:2}
+.ornament{color:var(--gold);font-size:28px;margin:12px}
+.panel{
+  width:min(100%,650px);
+  padding:28px 22px;
+  border:1px solid #c9a45a88;
+  border-radius:22px;
+  background:linear-gradient(145deg,#351421dd,#160b13ee);
+  box-shadow:0 0 45px #0009,inset 0 0 30px #e5bb4a0b;
+}
+.gold-btn{
+  margin:12px 5px;
+  padding:13px 28px;
+  border:1px solid #f4d78b;
+  border-radius:40px;
+  background:linear-gradient(135deg,#f0d58f,#b88b39);
+  color:#27120b;
+  font-weight:900;
+  font-size:16px;
+  box-shadow:0 5px 22px #d6a94b33;
+}
+.gold-btn:active{transform:scale(.97)}
+.secondary{
+  background:rgba(22,11,19,.85);
+  color:var(--gold);
+}
+input{
+  padding:13px;
+  border:1px solid var(--gold);
+  background:#160c12;
+  color:white;
+  border-radius:12px;
+  width:min(100%,300px);
+  text-align:center;
+  font:inherit;
+  margin:10px;
+}
+#feedback, #feedback2{
+  color:#f0d58f;
+  min-height:35px;
+  margin-top:8px;
+}
+.star{
+  position:fixed;
+  color:#f4d78b;
+  pointer-events:none;
+  animation:twinkle 3s infinite alternate;
+}
+@keyframes twinkle{to{opacity:.15;transform:scale(.5)}}
+.crown{font-size:75px;filter:drop-shadow(0 0 20px #e8c779)}
+.gallery{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+  gap:12px;
+  margin-top:20px;
+}
+.photo{
+  min-height:150px;
+  border:2px solid var(--gold);
+  border-radius:15px;
+  overflow:hidden;
+  background:#2b1520;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#e8c779aa;
+  font-size:13px;
+  padding:8px;
+}
+.photo img{width:100%;height:100%;object-fit:cover}
+.book{
+  background:#f2dfb7;
+  color:#401a28;
+  border-radius:8px;
+  padding:28px 22px;
+  font-family:'Amiri',serif;
+  font-size:21px;
+  line-height:2;
+  box-shadow:0 0 35px #0008;
+  text-align:right;
+}
+.heart{
+  font-size:100px;
+  color:#ff6e91;
+  filter:drop-shadow(0 0 25px #ff477f);
+  animation:beat 1.3s infinite;
+}
+@keyframes beat{
+  50%{transform:scale(1.13)}
+}
+footer{color:#c6a96d;font-size:12px;margin-top:30px}
+</style>
+</head>
+<body>
+
+<div id="stars"></div>
+
+<!-- الموسيقى -->
+<div style="position:fixed;bottom:12px;left:12px;z-index:5">
+  <button id="musicBtn" class="gold-btn secondary" onclick="toggleMusic()">♫ تشغيل الموسيقى</button>
+</div>
+<iframe id="music"
+  width="0" height="0"
+  src=""
+  allow="autoplay; encrypted-media"
+  style="position:fixed;opacity:0;pointer-events:none">
+</iframe>
+
+<!-- 1: بوابة المملكة -->
+<section class="screen active" id="s1">
+  <div class="eyebrow">THE KINGDOM OF MY PRINCESS</div>
+  <div class="ornament">✧ ───── ♛ ───── ✧</div>
+  <div class="crown">♛</div>
+  <h1>مملكة أميرتي المدلّلة</h1>
+  <p>في مكان بعيد عن كل الممالك<br>
+  توجد مملكة واحدة لا تشبه أي مملكة<br>
+  ملكتها أنتِ وحدكِ...</p>
+  <div class="panel">
+    <p>وصلتكِ دعوة ملكية خاصة<br>هل أنتِ مستعدة لاكتشاف مملكتكِ؟</p>
+    <button class="gold-btn" onclick="go(2)">افتحي بوابة القصر ✨</button>
+  </div>
+  <footer>صُنعت بكل الحب من أجلكِ</footer>
+</section>
+
+<!-- 2: اللغز الأول -->
+<section class="screen" id="s2">
+  <div class="eyebrow">THE FIRST ROYAL TEST</div>
+  <h2>اختبار الأميرة الأولى</h2>
+  <div class="panel">
+    <div class="ornament">🔑</div>
+    <p>لديكِ مفتاح واحد لفتح باب المملكة...</p>
+    <p><b>ما الشيء الذي كلما أعطيناه للآخرين ازداد لدينا؟</b></p>
+    <input id="answer1" placeholder="اكتبي الإجابة هنا" onkeydown="if(event.key==='Enter')check1()">
+    <br>
+    <button class="gold-btn" onclick="check1()">تحققي من الإجابة</button>
+    <div id="feedback"></div>
+  </div>
+</section>
+
+<!-- 3: اللغز الثاني -->
+<section class="screen" id="s3">
+  <div class="eyebrow">THE SECOND ROYAL TEST</div>
+  <h2>الباب الذهبي</h2>
+  <div class="panel">
+    <div class="ornament">👑</div>
+    <p>أنا شيء لا يُشترى بالذهب<br>ولا يُقاس بالوقت<br>وأجمل ما في الحياة حين يكون صادقاً...</p>
+    <p><b>ما أنا؟</b></p>
+    <input id="answer2" placeholder="اكتبي الإجابة هنا" onkeydown="if(event.key==='Enter')check2()">
+    <br>
+    <button class="gold-btn" onclick="check2()">افتحي الباب</button>
+    <div id="feedback2"></div>
+  </div>
+</section>
+
+<!-- 4: معرض الذكريات -->
+<section class="screen" id="s4">
+  <div class="eyebrow">THE HALL OF MEMORIES</div>
+  <h2>قاعة الذكريات</h2>
+  <div class="panel">
+    <p>هنا مكان اللحظات الجميلة<br>والصور التي تستحق أن تبقى في إطار من ذهب.</p>
+    <div class="gallery">
+      <div class="photo"><img src="photo1.jpg" alt="ذكرى جميلة" onerror="this.replaceWith('أضيفي photo1.jpg')"></div>
+      <div class="photo"><img src="photo2.jpg" alt="ذكرى جميلة" onerror="this.replaceWith('أضيفي photo2.jpg')"></div>
+      <div class="photo"><img src="photo3.jpg" alt="ذكرى جميلة" onerror="this.replaceWith('أضيفي photo3.jpg')"></div>
+      <div class="photo"><img src="photo4.jpg" alt="ذكرى جميلة" onerror="this.replaceWith('أضيفي photo4.jpg')"></div>
+    </div>
+    <p style="color:var(--gold);font-size:13px">
+      ضعي صوركما في نفس مجلد الملف بالأسماء المكتوبة داخل الكود.
+    </p>
+    <button class="gold-btn" onclick="go(5)">تابعي إلى المكتبة الملكية</button>
+  </div>
+</section>
+
+<!-- 5: الرسالة -->
+<section class="screen" id="s5">
+  <div class="eyebrow">A LETTER FROM THE HEART</div>
+  <h2>رسالة إلى أميرتي</h2>
+  <div class="panel">
+    <div class="book">
+      إلى أميرتي المدلّلة...
+      <br><br>
+      في يوم ميلادكِ، لا أريد أن أقول لكِ مجرد كلمات جميلة،
+      بل أريدكِ أن تعرفي أن وجودكِ يجعل للأيام معنى أجمل.
+      <br><br>
+      أتمنى أن تكون سنتكِ الجديدة مليئة بالفرح،
+      وأن تتحقق فيها أمنياتكِ واحدة تلو الأخرى،
+      وأن تجدي دائماً أسباباً كثيرة للابتسام.
+      <br><br>
+      أتمنى أن تبقي كما أنتِ، مميزة بطريقتكِ،
+      وأن تعرفي دائماً كم تستحقين من الخير والسعادة.
+      <br><br>
+      كل عام وأنتِ بخير يا أميرتي،
+      وكل عام وأحلامكِ أقرب إليكِ.
+      <br><br>
+      من شخص يتمنى لكِ أجمل الأشياء دائماً ♡
+    </div>
+    <button class="gold-btn" onclick="go(6)">افتحي الصندوق السري</button>
+  </div>
+</section>
+
+<!-- 6: الصندوق السري -->
+<section class="screen" id="s6">
+  <div class="eyebrow">THE SECRET ROYAL CHEST</div>
+  <h2>الصندوق الأخير</h2>
+  <div class="panel">
+    <div style="font-size:85px">🎁</div>
+    <p>وصلتِ إلى آخر أسرار المملكة...</p>
+    <p>اضغطي على الصندوق لتكتشفي مفاجأتكِ.</p>
+    <button class="gold-btn" onclick="reveal()">افتحي الصندوق ✨</button>
+    <div id="secret" style="display:none">
+      <div class="heart">♥</div>
+      <div class="crown">👑</div>
+      <h2>تُوّجتِ ملكة المملكة</h2>
+      <h2 style="font-size:30px">أميرتي المدلّلة</h2>
+      <p>هذا التاج لكِ، وهذه المملكة لكِ،<br>
+      لأنكِ بطلة حكايتها وأجمل ما فيها.</p>
+      <p style="color:var(--gold)">
+        لو كان بإمكاني أن أهديكِ العالم، لفعلت…<br>
+        لكنني اخترت أن أصنع لكِ عالماً صغيراً،<br>
+        تكونين فيه الملكة الوحيدة.
+      </p>
+      <h2>كل عام وأنتِ بخير ♡</h2>
+      <button class="gold-btn" onclick="go(1)">عيشي الحكاية من جديد</button>
+    </div>
+  </div>
+</section>
+
+<script>
+let musicPlaying = false;
+const musicUrl = "https://www.youtube-nocookie.com/embed/6-WxgH-bsDE?autoplay=1&enablejsapi=1";
+
+function normalizeArabic(text){
+  return text
+    .trim()
+    .replace(/[أإآ]/g, 'ا')
+    .replace(/ة/g, 'ه')
+    .replace(/ى/g, 'ي');
+}
+
+function go(n){
+  document.querySelectorAll('.screen').forEach(s=>s.classList.remove('active'));
+  document.getElementById('s'+n).classList.add('active');
+  window.scrollTo(0,0);
+}
+
+function check1(){
+  const raw = document.getElementById('answer1').value.trim();
+  const norm = normalizeArabic(raw);
+  const valid = ['حب', 'الحب', 'محبه', 'المحبه', 'سعاده', 'السعاده', 'فرح', 'الفرح'];
+  if(valid.includes(norm)){
+    document.getElementById('feedback').textContent = '';
+    go(3);
+  }else{
+    document.getElementById('feedback').textContent='اقتربتِ! فكري بشيء جميل يزداد عندما نشاركه ♡';
+  }
+}
+
+function check2(){
+  const raw = document.getElementById('answer2').value.trim();
+  const norm = normalizeArabic(raw);
+  const valid = ['حب', 'الحب', 'محبه', 'المحبه', 'صدق', 'الصدق', 'وفاء', 'الوفاء'];
+  if(valid.includes(norm)){
+    document.getElementById('feedback2').textContent = '';
+    go(4);
+  }else{
+    document.getElementById('feedback2').textContent='تلميح: إنه أجمل شعور في الدنيا ♡';
+  }
+}
+
+function reveal(){
+  document.getElementById('secret').style.display='block';
+  burst();
+}
+
+function burst(){
+  for(let i=0;i<35;i++){
+    const el=document.createElement('span');
+    el.textContent=['✨','💛','🌟','♡'][Math.floor(Math.random()*4)];
+    el.style.position='fixed';
+    el.style.left=Math.random()*100+'vw';
+    el.style.top='-20px';
+    el.style.fontSize=(16+Math.random()*20)+'px';
+    el.style.zIndex=10;
+    document.body.appendChild(el);
+    const x=(Math.random()-.5)*150;
+    el.animate([
+      {transform:'translate(0,0)',opacity:1},
+      {transform:`translate(${x}px,100vh)`,opacity:0}
+    ],{duration:2500+Math.random()*2000});
+    setTimeout(()=>el.remove(),5000);
+  }
+}
+
+function toggleMusic(){
+  const frame=document.getElementById('music');
+  const btn=document.getElementById('musicBtn');
+  if(!musicPlaying){
+    frame.src=musicUrl;
+    btn.textContent='❚❚ إيقاف الموسيقى';
+    musicPlaying=true;
+  }else{
+    frame.src='';
+    btn.textContent='♫ تشغيل الموسيقى';
+    musicPlaying=false;
+  }
+}
+
+for(let i=0;i<35;i++){
+  const star=document.createElement('span');
+  star.className='star';
+  star.textContent='✦';
+  star.style.left=Math.random()*100+'vw';
+  star.style.top=Math.random()*100+'vh';
+  star.style.fontSize=(7+Math.random()*12)+'px';
+  star.style.animationDelay=Math.random()*3+'s';
+  document.getElementById('stars').appendChild(star);
+}
+</script>
+</body>
+</html>
